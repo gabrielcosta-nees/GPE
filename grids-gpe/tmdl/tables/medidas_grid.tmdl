@@ -101,6 +101,15 @@ table 'Medidas Grid'
 		displayFolder: 1. Acessos
 		lineageTag: 6289394e-8c88-4d8d-a05a-3eb4199ba82b
 
+	/// cd_metrica = acessos_coord_administrativo_assist
+	measure 'Acessos - Coord. Geral Administrativo e Assist.' =
+			COALESCE (
+			    CALCULATE ( [Valor Acumulado], REMOVEFILTERS ( dim_metrica ), dim_metrica[cd_metrica] = "acessos_coord_administrativo_assist" ),
+			    0 )
+		formatString: #,0
+		displayFolder: 1. Acessos
+		lineageTag: e7b2b2d0-3a2b-46e4-8b3d-b920bc8166f2
+
 	/// cd_metrica = escolas_cadastradas_gpe
 	measure 'Escolas Cadastradas' =
 			COALESCE (
